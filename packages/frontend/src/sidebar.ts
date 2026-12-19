@@ -2,7 +2,7 @@
    sidebar.ts — sidebar renderers (network card + stats grid).
    ============================================================ */
 
-import type { Config, Device, Network } from "@homelab/shared";
+import type { Config, Device, Network } from "@labdash/shared";
 import { byId, copyText, esc } from "./dom.js";
 
 export function renderNetwork(config: Config): void {

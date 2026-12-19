@@ -13,6 +13,17 @@ const NAV_TITLES: Record<TabId, string> = {
   config: "Config",
 };
 
+let siteTitle = document.title;
+
+export function setSiteTitle(title: string): void {
+  siteTitle = title;
+  updateTitle(currentRoute().tab);
+}
+
+function updateTitle(tab: TabId): void {
+  document.title = tab === "dashboard" ? siteTitle : `${NAV_TITLES[tab]} · ${siteTitle}`;
+}
+
 export function initNav(): void {
   const buttons = qsa<HTMLButtonElement>(".nav-item");
 
@@ -43,5 +54,5 @@ function applyRoute(tab: TabId, buttons: HTMLButtonElement[]): void {
 
   const titleEl = byId("title");
   if (titleEl) titleEl.textContent = NAV_TITLES[tab];
-  document.title = `${NAV_TITLES[tab]} · Homelab`;
+  updateTitle(tab);
 }

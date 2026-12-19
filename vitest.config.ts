@@ -5,7 +5,7 @@ export default defineConfig({
   resolve: {
     alias: {
       // Tests run against the TypeScript source, not a stale dist/.
-      "@homelab/shared": fileURLToPath(new URL("packages/shared/src/index.ts", import.meta.url)),
+      "@labdash/shared": fileURLToPath(new URL("packages/shared/src/index.ts", import.meta.url)),
     },
   },
   test: {

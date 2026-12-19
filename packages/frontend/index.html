@@ -4,15 +4,15 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🏠</text></svg>">
-    <title>Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="/labdash.svg">
+    <title>Labdash</title>
   </head>
   <body>
     <div class="app-shell">
       <aside class="sidebar">
         <div class="sidebar-brand">
-          <span class="brand-icon">🏠</span>
-          <span class="brand-text">Homelab</span>
+          <img class="brand-icon" src="/labdash.svg" width="26" height="26" alt="">
+          <span class="brand-text">Labdash</span>
         </div>
 
         <nav class="sidebar-nav" id="sidebar-nav" role="tablist" aria-label="Vistas">
@@ -147,7 +147,7 @@
       <div id="icon-dialog-picker" class="icon-picker"></div>
     </dialog>
 
-    <dialog id="palette" class="palette" aria-label="Buscar en el homelab">
+    <dialog id="palette" class="palette" aria-label="Buscar en Labdash">
       <input type="text" id="palette-input" class="palette-input" autocomplete="off"
              spellcheck="false" placeholder="Buscar dispositivos, servicios, puertos, enlaces…">
       <ul id="palette-results" class="palette-results" role="listbox"></ul>

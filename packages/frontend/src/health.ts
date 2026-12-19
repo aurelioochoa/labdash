@@ -2,11 +2,11 @@
    health.ts — paint probe results onto cards.
 
    Elements opt in by carrying data-health-id matching the id the
-   backend generates (see healthId in @homelab/shared), so lookup
+   backend generates (see healthId in @labdash/shared), so lookup
    is a single querySelector rather than a per-card search.
    ============================================================ */
 
-import { formatUptime, type HealthResult } from "@homelab/shared";
+import { formatUptime, type HealthResult } from "@labdash/shared";
 import { qs, qsa } from "./dom.js";
 
 const results = new Map<string, HealthResult>();

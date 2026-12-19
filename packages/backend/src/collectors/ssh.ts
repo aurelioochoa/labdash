@@ -17,7 +17,7 @@ import {
   resolveMetricsSource,
   type Device,
   type DeviceMetrics,
-} from "@homelab/shared";
+} from "@labdash/shared";
 import { env } from "../env.js";
 import { failed, type MetricsCollector } from "./types.js";
 import {

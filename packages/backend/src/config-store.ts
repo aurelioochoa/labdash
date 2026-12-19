@@ -7,7 +7,7 @@ import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { watch, type FSWatcher } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import yaml from "js-yaml";
-import { ConfigSchema, type Config } from "@homelab/shared";
+import { ConfigSchema, type Config } from "@labdash/shared";
 import { env } from "./env.js";
 import { publish } from "./events.js";
 

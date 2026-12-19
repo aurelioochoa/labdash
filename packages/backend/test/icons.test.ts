@@ -23,7 +23,7 @@ const upload = (body: Record<string, unknown>) =>
   app.inject({ method: "POST", url: "/api/icons", payload: body });
 
 beforeAll(async () => {
-  const workDir = await mkdtemp(join(tmpdir(), "homelab-icons-"));
+  const workDir = await mkdtemp(join(tmpdir(), "labdash-icons-"));
   iconDir = join(workDir, "icons");
   const configPath = join(workDir, "config.yaml");
   await writeFile(configPath, await readFile(join(repoRoot, "config/example-config.yaml"), "utf8"));

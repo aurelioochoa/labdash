@@ -13,7 +13,7 @@ export default defineConfig({
       // package.json exports point at dist/ (which is what Node needs at
       // runtime); aliasing here means editing shared/ hot-reloads without
       // a separate build step.
-      "@homelab/shared": fileURLToPath(new URL("../shared/src/index.ts", import.meta.url)),
+      "@labdash/shared": fileURLToPath(new URL("../shared/src/index.ts", import.meta.url)),
     },
   },
   build: {

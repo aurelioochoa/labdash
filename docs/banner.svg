@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1400 344" width="1400" height="344" role="img" aria-labelledby="name description">
+  <title id="name">Labdash</title>
+  <desc id="description">Live metrics, service health and a network map for your homelab.</desc>
+  <defs>
+    <radialGradient id="light" cx=".8" cy=".48" r=".61">
+      <stop stop-color="#122b50"/><stop offset="1" stop-color="#080e1d"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#87befe" opacity=".21"/>
+    </pattern>
+    <g id="rack" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M0 -47 87 -4V26L0 70 -87 26V-4Z" fill="#0c1930" stroke="#5b9ce9"/>
+      <path d="M-87 -4 0 40 87 -4 0 -47Z" fill="#1c3860" stroke="#78b8ff"/>
+      <path d="M0 40V70M-73 13l35 18" stroke="#5b9ce9" stroke-linecap="round"/>
+      <path d="M20 44l7 -3.5m9 -4.5 7 -3.5" stroke="#53eacb" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="70" cy="18" r="3.5" fill="#53eacb"/>
+    </g>
+    <g id="node" stroke="currentColor" stroke-width="2">
+      <path d="M0 -17 34 0 0 17 -34 0Z" fill="#0c1930"/>
+      <circle r="6" fill="currentColor"/>
+    </g>
+  </defs>
+  <rect width="1400" height="344" fill="url(#light)"/>
+  <rect x="695" width="705" height="344" fill="url(#dots)"/>
+  <g transform="translate(84 89) scale(2.45)">
+    <rect width="40" height="40" rx="10" fill="#152849"/>
+    <path d="M9 8v21a2 2 0 0 0 2 2h21" fill="none" stroke="#67acff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M16 21h3l3-10 4 13 3-8h4" fill="none" stroke="#47ebce" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="206" y="179" fill="#eef5ff" font-size="112" font-weight="700" letter-spacing="-5">Labdash</text>
+    <text x="85" y="251" fill="#afc5e4" font-size="30">Live metrics, service health and network maps</text>
+  </g>
+  <g transform="translate(1084 166)">
+    <g fill="none" stroke-linejoin="round">
+      <path d="M-276 0 0 -138 276 0 0 138ZM-346 0 0 -173 346 0 0 173Z" stroke="#3767a2" stroke-width="1.5" opacity=".45"/>
+      <path d="M-200 -80 -252 -54 0 72 253 -54 201 -80M-198 99 0 0 198 99" stroke="#6eacfc" stroke-width="3"/>
+      <path d="M-200 -80 -252 -54 0 72 253 -54 201 -80M-198 99 0 0 198 99" stroke="#50ebd1" stroke-width="4" stroke-dasharray="22 128"/>
+    </g>
+    <use xlink:href="#node" x="-200" y="-80" color="#4ceace"/>
+    <use xlink:href="#node" x="201" y="-80" color="#79b7ff"/>
+    <use xlink:href="#node" x="-198" y="99" color="#79b7ff"/>
+    <use xlink:href="#node" x="198" y="99" color="#4ceace"/>
+    <use xlink:href="#rack" y="43"/>
+    <use xlink:href="#rack" y="1"/>
+    <use xlink:href="#rack" y="-41"/>
+    <path d="M-44 -44h17l9 -12 15 25 14 -31 11 18h21" fill="none" stroke="#50ebd1" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  </g>
+</svg>

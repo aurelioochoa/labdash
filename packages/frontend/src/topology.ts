@@ -3,7 +3,7 @@
    interactive SVG with pan/zoom and click-through to cards.
    ============================================================ */
 
-import { ROLE_ACCENT, type Config, type TopologySnapshot } from "@homelab/shared";
+import { ROLE_ACCENT, type Config, type TopologySnapshot } from "@labdash/shared";
 import { requestScan } from "./api.js";
 import { byId, esc } from "./dom.js";
 import { navigate } from "./router.js";

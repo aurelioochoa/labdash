@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import yaml from "js-yaml";
-import { ConfigSchema } from "@homelab/shared";
+import { ConfigSchema } from "@labdash/shared";
 import { buildIndex, search } from "../src/search.js";
 
 const here = dirname(fileURLToPath(import.meta.url));

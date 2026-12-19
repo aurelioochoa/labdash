@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { setDeviceIcon } from "../src/index.js";
 
-const YAML = `title: Homelab Dashboard
+const YAML = `title: Labdash
 
 devices:
   # The router sits in front of everything.

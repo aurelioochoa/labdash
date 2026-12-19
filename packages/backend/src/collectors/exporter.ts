@@ -9,8 +9,8 @@
    ============================================================ */
 
 import { request } from "undici";
-import { resolveMetricsSource, type Device, type DeviceMetrics } from "@homelab/shared";
-import type { DiskMetric, NetMetric, TempMetric } from "@homelab/shared";
+import { resolveMetricsSource, type Device, type DeviceMetrics } from "@labdash/shared";
+import type { DiskMetric, NetMetric, TempMetric } from "@labdash/shared";
 import { failed, type MetricsCollector } from "./types.js";
 
 const TIMEOUT_MS = 6000;

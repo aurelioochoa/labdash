@@ -7,7 +7,7 @@
    the topology view supplies the discovered half.
    ============================================================ */
 
-import { healthId, shortServiceName, type Config, type Device } from "@homelab/shared";
+import { healthId, shortServiceName, type Config, type Device } from "@labdash/shared";
 import { byId, copyText, esc, escUrl, qsa } from "./dom.js";
 import { describe, latestHealth } from "./health.js";
 import { navigate } from "./router.js";

@@ -4,7 +4,7 @@
    can be bookmarked and shared.
    ============================================================ */
 
-import { DEVICE_TYPES, inferType, type Config, type Device, type DeviceType } from "@homelab/shared";
+import { DEVICE_TYPES, inferType, type Config, type Device, type DeviceType } from "@labdash/shared";
 import { byId, qsa } from "./dom.js";
 import { getDeviceElement } from "./render.js";
 

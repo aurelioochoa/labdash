@@ -17,9 +17,9 @@ import {
   TYPE_TINT,
   type Device,
   type DeviceType,
-} from "@homelab/shared";
+} from "@labdash/shared";
 import { esc, escUrl } from "./dom.js";
-import { healthId } from "@homelab/shared";
+import { healthId } from "@labdash/shared";
 
 export function createCard(device: Device): HTMLElement {
   const type: DeviceType = device.type ?? inferType(device.role);

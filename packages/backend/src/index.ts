@@ -37,7 +37,7 @@ async function main(): Promise<void> {
   await app.listen({ host: env.host, port: env.port });
   app.log.info(
     { devices: config.devices.length, static: env.staticDir, netmap: env.netmapDir },
-    "homelab dashboard ready",
+    "Labdash ready",
   );
 
   const shutdown = (signal: string): void => {

@@ -1,8 +1,8 @@
 services:
   dashboard:
     build: .
-    image: homelab-dashboard:latest
-    container_name: homelab-dashboard
+    image: labdash:latest
+    container_name: labdash
     environment:
       # Upstream for the /router proxy (LuCI from the dashboard origin).
       ROUTER_URL: ${ROUTER_URL:-}
@@ -10,7 +10,7 @@ services:
       # config.yaml — config.yaml is editable from the browser.
       OPENWRT_PASSWORD: ${OPENWRT_PASSWORD:-}
       # Key used by the ssh collector; see the volume below.
-      SSH_KEY_PATH: /run/secrets/homelab_ssh_key
+      SSH_KEY_PATH: /run/secrets/labdash_ssh_key
       LOG_LEVEL: ${LOG_LEVEL:-info}
       HEALTH_INTERVAL: ${HEALTH_INTERVAL:-30}
     ports:
@@ -34,7 +34,7 @@ services:
       - netmap-data:/data/netmap:rw
       # Deploy-time: point this at a key with access to the Linux hosts.
       # Prefer a dedicated key over reusing a personal one.
-      - ${SSH_KEY_FILE:-~/.ssh/id_ed25519}:/run/secrets/homelab_ssh_key:ro
+      - ${SSH_KEY_FILE:-~/.ssh/id_ed25519}:/run/secrets/labdash_ssh_key:ro
     restart: unless-stopped
 
   # netmap runs privileged and on the host network because arp-scan,
@@ -47,7 +47,7 @@ services:
     # dashboard renders an empty Topology tab when no graph exists.
     profiles: ["netmap"]
     image: ${NETMAP_IMAGE:-netmap:latest}
-    container_name: homelab-netmap
+    container_name: labdash-netmap
     network_mode: host
     cap_add:
       - NET_RAW

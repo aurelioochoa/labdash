@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import yaml from "js-yaml";
-import { ConfigSchema, HostGraphSchema, type Config } from "@homelab/shared";
+import { ConfigSchema, HostGraphSchema, type Config } from "@labdash/shared";
 import { buildLayout, matchDevice, neighboursOf } from "../src/topology-layout.js";
 
 const here = dirname(fileURLToPath(import.meta.url));

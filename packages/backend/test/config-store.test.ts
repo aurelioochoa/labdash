@@ -35,7 +35,7 @@ let store: typeof ConfigStore;
 const VALID = "title: T\ndevices:\n  - name: a\n    ip: 10.0.0.1\n";
 
 beforeAll(async () => {
-  workDir = await mkdtemp(join(tmpdir(), "homelab-store-"));
+  workDir = await mkdtemp(join(tmpdir(), "labdash-store-"));
   configPath = join(workDir, "config.yaml");
   process.env["CONFIG_PATH"] = configPath;
   process.env["CONFIG_BACKUP_DIR"] = join(workDir, "backups");

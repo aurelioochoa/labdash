@@ -1,5 +1,5 @@
 # ============================================================
-# Homelab Dashboard — single image serving the API and the UI.
+# Labdash — single image serving the API and the UI.
 #
 # nginx is gone: Fastify serves the Vite build and owns the
 # /router proxy, so there is one process and one origin.
@@ -23,9 +23,9 @@ RUN pnpm install --frozen-lockfile
 FROM deps AS build
 COPY tsconfig.base.json ./
 COPY packages/ packages/
-RUN pnpm --filter @homelab/shared build \
- && pnpm --filter @homelab/frontend build \
- && pnpm --filter @homelab/backend build
+RUN pnpm --filter @labdash/shared build \
+ && pnpm --filter @labdash/frontend build \
+ && pnpm --filter @labdash/backend build
 
 # ─── Runtime ───
 FROM base AS runtime
@@ -37,7 +37,7 @@ COPY packages/backend/package.json packages/backend/
 # --prod + the backend's dependency closure only. The pnpm store is
 # pruned in the same layer so it never reaches the final image; this
 # deploys to an SBC with a 115 GB microSD.
-RUN pnpm install --frozen-lockfile --prod --filter @homelab/backend... \
+RUN pnpm install --frozen-lockfile --prod --filter @labdash/backend... \
  && pnpm store prune \
  && rm -rf /root/.cache /root/.local/share/pnpm/store
 

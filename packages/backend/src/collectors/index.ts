@@ -6,7 +6,7 @@
    so a slow host can never stack up overlapping polls.
    ============================================================ */
 
-import { resolveMetricsSource, type Config, type Device, type DeviceMetrics } from "@homelab/shared";
+import { resolveMetricsSource, type Config, type Device, type DeviceMetrics } from "@labdash/shared";
 import type { FastifyBaseLogger } from "fastify";
 import { publish } from "../events.js";
 import { pruneTo, recordMetrics } from "../metrics-store.js";

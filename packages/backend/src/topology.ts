@@ -14,7 +14,7 @@
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { watch, type FSWatcher } from "node:fs";
 import { join } from "node:path";
-import { HostGraphSchema, type TopologySnapshot } from "@homelab/shared";
+import { HostGraphSchema, type TopologySnapshot } from "@labdash/shared";
 import type { FastifyBaseLogger } from "fastify";
 import { env } from "./env.js";
 import { publish } from "./events.js";

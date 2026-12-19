@@ -5,7 +5,7 @@
    backdrop come from the platform rather than from us.
    ============================================================ */
 
-import type { Config } from "@homelab/shared";
+import type { Config } from "@labdash/shared";
 import { requestScan } from "./api.js";
 import { byId, copyText, esc } from "./dom.js";
 import { navigate, type TabId } from "./router.js";

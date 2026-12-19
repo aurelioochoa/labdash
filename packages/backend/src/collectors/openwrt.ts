@@ -17,7 +17,7 @@
    ============================================================ */
 
 import { request } from "undici";
-import { resolveMetricsSource, type Device, type DeviceMetrics } from "@homelab/shared";
+import { resolveMetricsSource, type Device, type DeviceMetrics } from "@labdash/shared";
 import { env } from "../env.js";
 import { failed, type MetricsCollector } from "./types.js";
 

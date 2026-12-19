@@ -7,7 +7,7 @@
    so a single unreachable box never stalls the scheduler.
    ============================================================ */
 
-import type { Device, DeviceMetrics } from "@homelab/shared";
+import type { Device, DeviceMetrics } from "@labdash/shared";
 
 export interface MetricsCollector {
   readonly kind: "ssh" | "openwrt" | "exporter";

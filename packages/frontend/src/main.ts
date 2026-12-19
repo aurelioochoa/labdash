@@ -7,7 +7,7 @@
 
 import "./styles/index.css";
 
-import type { Config } from "@homelab/shared";
+import type { Config } from "@labdash/shared";
 import { fetchConfig, fetchHealth, fetchMetrics, openStream, type StreamState } from "./api.js";
 import { initClock } from "./clock.js";
 import { initConfigEditor, ensureConfigEditor } from "./config-editor.js";
@@ -16,7 +16,7 @@ import { initFilters } from "./filters.js";
 import { ensureIconPicker, onIconsChanged } from "./icon-picker.js";
 import { applyHealth, decorateServicePills, repaintHealth } from "./health.js";
 import { applyMetrics, primeHistory, startStaleWatcher } from "./metrics.js";
-import { initNav } from "./nav.js";
+import { initNav, setSiteTitle } from "./nav.js";
 import { initPalette, refreshPaletteIndex } from "./palette.js";
 import { focusDevice, render } from "./render.js";
 import { currentRoute, initRouter, onRouteChange } from "./router.js";
@@ -77,9 +77,7 @@ async function reload(notify: boolean): Promise<void> {
   initServices(config);
   initTopology(config);
 
-  document.title = config.title;
-  const titleEl = byId("title");
-  if (titleEl && currentRoute().tab === "dashboard") titleEl.textContent = "Dashboard";
+  setSiteTitle(config.title);
 
   // Paint whatever the backend already knows so the first frame isn't
   // empty while we wait for the next poll tick.

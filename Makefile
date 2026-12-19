@@ -17,7 +17,8 @@ dev:
 
 ## Backend only, against the real config.
 dev-api:
-	pnpm --filter @homelab/backend dev
+	pnpm --filter @labdash/shared build
+	pnpm --filter @labdash/backend dev
 
 build:
 	pnpm build
@@ -63,7 +64,7 @@ clean:
 # compose because a Rust release build on a small ARM board takes
 # many minutes — build once on a fast machine, ship the image over SSH.
 
-NETMAP_REPO ?= ../../netmap
+NETMAP_REPO ?= ../netmap
 NETMAP_TAG  ?= netmap:latest
 
 ## Build the netmap image locally from NETMAP_REPO.
@@ -88,7 +89,7 @@ netmap-ship: netmap-image
 
 DEPLOY_HOST ?=
 DEPLOY_USER ?= root
-DEPLOY_PATH ?= /root/homelab-dashboard
+DEPLOY_PATH ?= /root/labdash
 DEPLOY_PORT ?= 1010
 # Set to "--profile netmap" to also start the sidecar on the remote host.
 COMPOSE_PROFILES ?=

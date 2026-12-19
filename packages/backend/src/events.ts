@@ -5,9 +5,9 @@
    every connected browser gets the same payloads.
    ============================================================ */
 
-import type { DeviceMetrics } from "@homelab/shared";
-import type { HealthResult } from "@homelab/shared";
-import type { TopologySnapshot } from "@homelab/shared";
+import type { DeviceMetrics } from "@labdash/shared";
+import type { HealthResult } from "@labdash/shared";
+import type { TopologySnapshot } from "@labdash/shared";
 
 export type DashboardEvent =
   | { type: "metrics"; data: DeviceMetrics }

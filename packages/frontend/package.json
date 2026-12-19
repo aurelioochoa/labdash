@@ -1,5 +1,5 @@
 {
-  "name": "@homelab/frontend",
+  "name": "@labdash/frontend",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@homelab/shared": "workspace:*"
+    "@labdash/shared": "workspace:*"
   },
   "devDependencies": {
     "@codemirror/commands": "^6.11.0",

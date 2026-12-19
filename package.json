@@ -1,5 +1,5 @@
 {
-  "name": "homelab-dashboard",
+  "name": "labdash",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -7,11 +7,11 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "pnpm --filter @homelab/shared build && pnpm --parallel --filter \"./packages/*\" dev",
-    "build": "pnpm --filter @homelab/shared build && pnpm --filter @homelab/frontend build && pnpm --filter @homelab/backend build",
-    "start": "pnpm --filter @homelab/backend start",
+    "dev": "pnpm --filter @labdash/shared build && pnpm --parallel --filter \"./packages/*\" dev",
+    "build": "pnpm --filter @labdash/shared build && pnpm --filter @labdash/frontend build && pnpm --filter @labdash/backend build",
+    "start": "pnpm --filter @labdash/backend start",
     "lint": "eslint packages --ext .ts",
-    "typecheck": "pnpm -r exec tsc --noEmit",
+    "typecheck": "pnpm --filter @labdash/shared build && pnpm -r exec tsc --noEmit",
     "test": "vitest run"
   },
   "devDependencies": {

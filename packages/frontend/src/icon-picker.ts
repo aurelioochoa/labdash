@@ -11,7 +11,7 @@
    /assets/icons/user/.
    ============================================================ */
 
-import { PRESET_ICONS, presetIconPath, setDeviceIcon, type PresetIcon } from "@homelab/shared";
+import { PRESET_ICONS, presetIconPath, setDeviceIcon, type PresetIcon } from "@labdash/shared";
 import {
   deleteIcon,
   fetchConfigText,

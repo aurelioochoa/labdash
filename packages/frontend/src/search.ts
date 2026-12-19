@@ -5,7 +5,7 @@
    Kept free of DOM access so the ranking is unit-testable.
    ============================================================ */
 
-import type { Config, Device } from "@homelab/shared";
+import type { Config, Device } from "@labdash/shared";
 
 export type EntryKind = "device" | "service" | "port" | "container" | "link" | "tab" | "action";
 

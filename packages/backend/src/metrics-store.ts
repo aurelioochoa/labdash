@@ -7,7 +7,7 @@
    memory and discarded on restart.
    ============================================================ */
 
-import { toSample, type DeviceMetrics, type MetricSample } from "@homelab/shared";
+import { toSample, type DeviceMetrics, type MetricSample } from "@labdash/shared";
 import { env } from "./env.js";
 
 const latest = new Map<string, DeviceMetrics>();

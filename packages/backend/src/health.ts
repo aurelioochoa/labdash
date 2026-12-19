@@ -12,7 +12,7 @@
 
 import { connect } from "node:net";
 import { request } from "undici";
-import { healthId, type Config, type Device, type HealthResult } from "@homelab/shared";
+import { healthId, type Config, type Device, type HealthResult } from "@labdash/shared";
 import { env } from "./env.js";
 import { publish } from "./events.js";
 
@@ -89,7 +89,7 @@ async function probeHttp(t: Target): Promise<HealthResult> {
       headersTimeout: env.probeTimeoutMs,
       bodyTimeout: env.probeTimeoutMs,
       maxRedirections: 0,
-      headers: { "User-Agent": "homelab-dashboard/health" },
+      headers: { "User-Agent": "labdash/health" },
     });
     // Drain so the connection can be reused instead of leaking. dump()
     // rather than destroy(): destroying an in-flight body makes undici

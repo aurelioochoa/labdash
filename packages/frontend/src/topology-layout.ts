@@ -12,7 +12,7 @@
    on every scan.
    ============================================================ */
 
-import type { Config, Device, HostGraph, NetmapHost, NetmapRole } from "@homelab/shared";
+import type { Config, Device, HostGraph, NetmapHost, NetmapRole } from "@labdash/shared";
 
 export interface LayoutNode {
   id: string;

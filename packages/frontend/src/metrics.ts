@@ -9,7 +9,7 @@
 import {
   formatBytes, formatRate, formatUptime, healthColor,
   type DeviceMetrics, type MetricSample,
-} from "@homelab/shared";
+} from "@labdash/shared";
 import { esc, qs } from "./dom.js";
 import { getDeviceElement } from "./render.js";
 import { drawSparkline } from "./sparkline.js";

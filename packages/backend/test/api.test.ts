@@ -17,7 +17,7 @@ let workDir: string;
 let configPath: string;
 
 beforeAll(async () => {
-  workDir = await mkdtemp(join(tmpdir(), "homelab-api-"));
+  workDir = await mkdtemp(join(tmpdir(), "labdash-api-"));
   configPath = join(workDir, "config.yaml");
   await writeFile(configPath, await readFile(join(repoRoot, "config/example-config.yaml"), "utf8"));
 

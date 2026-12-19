@@ -4,7 +4,7 @@
    and health.ts use to update live regions in place.
    ============================================================ */
 
-import type { Config, Device } from "@homelab/shared";
+import type { Config, Device } from "@labdash/shared";
 import { byId, copyText, qsa } from "./dom.js";
 import { createCard } from "./cards.js";
 import { openIconDialog } from "./icon-picker.js";

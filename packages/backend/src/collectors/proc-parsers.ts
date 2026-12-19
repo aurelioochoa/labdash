@@ -12,7 +12,7 @@
    zones must still report CPU and RAM.
    ============================================================ */
 
-import type { DiskMetric, NetMetric, TempMetric } from "@homelab/shared";
+import type { DiskMetric, NetMetric, TempMetric } from "@labdash/shared";
 
 /* ─── /proc/stat ─── */
 

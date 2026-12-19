@@ -1,16 +1,13 @@
-![Homelab Dashboard](docs/banner.png)
+![Labdash](docs/banner.svg)
 
-# Homelab Dashboard
+# Labdash
 
-A live control panel for a small homelab. Devices, services and network
-topology come from one YAML file plus real measurements: CPU, RAM, disk,
-temperature and throughput polled over SSH; HTTP/TCP reachability probed
-from the server; and the network map discovered automatically by
-[netmap](https://github.com/aurelioochoa/netmap).
+Labdash shows the devices, services and network topology of your homelab
+in one browser tab. Define your hosts in YAML, then watch CPU, memory,
+disk usage and network traffic update live. Open a device to check its
+ports, follow a service link or inspect its neighbors on the network map.
 
-Dark "terminal glass" UI, keyboard-driven, deep-linkable.
-
-![Dashboard](docs/dashboard.jpg)
+![Labdash showing four example devices and simulated metrics](docs/dashboard.jpg)
 
 ## Features
 
@@ -60,13 +57,10 @@ browser  ──HTTP/SSE──►  backend (Fastify)  ──SSH──►  your Li
                               netmap sidecar (host network, NET_RAW)
 ```
 
-Two containers. The dashboard serves the UI and the API and holds no
-special privileges. netmap needs `NET_RAW`/`NET_ADMIN` and the host network
-namespace to run `arp-scan`/`nmap`/`traceroute`, so it is isolated in its
-own container; the two communicate only through a shared volume.
-
-There is no nginx: Fastify serves the built frontend and owns the `/router`
-proxy, so it is one process and one origin.
+Labdash runs in one container. Fastify serves the frontend and API and
+handles the `/router` proxy. The optional [netmap](https://github.com/aurelioochoa/netmap)
+container uses the host network and the `NET_RAW` and `NET_ADMIN` capabilities
+for discovery. The two containers exchange data through a shared volume.
 
 ```
 packages/
@@ -77,28 +71,40 @@ packages/
 
 ## Quick start
 
+Install Git, Make and Docker with Compose. Clone Labdash and copy the
+example files before editing them.
+
 ```bash
-# 1. Configure
-cp config/example-config.yaml config/config.yaml && $EDITOR config/config.yaml
-cp config/.env.example config/.env               && $EDITOR config/.env
-
-# 2. Build the netmap sidecar image (see "Topology" below; optional)
-make netmap-image
-
-# 3. Run
-make up
-xdg-open http://localhost:8080
+git clone https://github.com/aurelioochoa/labdash.git
+cd labdash
+cp config/example-config.yaml config/config.yaml
+cp config/.env.example config/.env
 ```
+
+Replace the example devices in `config/config.yaml` with your own. In
+`config/.env`, set `SSH_KEY_FILE` to a key for your monitored hosts and
+set `ROUTER_URL` only if you use the router proxy.
+
+```bash
+make up
+```
+
+Open [Labdash on localhost](http://localhost:8080). To add the network
+map, follow [Topology](#topology-netmap).
 
 ### Local development
 
+Use Node.js 22 or later and pnpm. From the repository root, with the
+configuration files in place, run the following commands.
+
 ```bash
 make install
-make dev          # Vite on :5173 (proxies /api to the backend on :3000)
+make dev
 ```
 
-`make check` runs lint, typecheck, tests and a production build — the same
-things CI would.
+Open [the Vite dev server](http://localhost:5173). It proxies API calls
+to the backend on port 3000. Run `make check` for lint, type checks,
+tests and the production build.
 
 ## Configuration
 
@@ -108,8 +114,9 @@ The device data. Every field is documented in
 [`config/example-config.yaml`](config/example-config.yaml) and validated
 against a zod schema on load, on save, and in the browser editor.
 
-Top-level keys are `title`, `network` and `devices`. The per-device fields
-are unchanged from previous versions, with one addition:
+The top-level keys are `title`, `network` and `devices`. The browser
+title defaults to `Labdash`. Set `title` to distinguish multiple installations.
+For example, this entry monitors a Linux host over SSH.
 
 ```yaml
 devices:
@@ -202,13 +209,14 @@ reports CPU and RAM. `df -P -k` rather than `-B1` because BusyBox has no
 log into every host with `ssh: true`. Prefer a dedicated key:
 
 ```bash
-ssh-keygen -t ed25519 -f ~/.ssh/homelab_dashboard -C "homelab-dashboard" -N ""
+ssh-keygen -t ed25519 -f ~/.ssh/labdash -C "labdash" -N ""
 for host in 10.20.0.10 10.20.0.20 10.20.0.30; do
-  ssh-copy-id -i ~/.ssh/homelab_dashboard.pub root@"$host"
+  ssh-copy-id -i ~/.ssh/labdash.pub root@"$host"
 done
 ```
 
-The key is mounted read-only into the container. To restrict it further,
+For this example, set `SSH_KEY_FILE=~/.ssh/labdash` in `config/.env`.
+Compose mounts the key read-only at `/run/secrets/labdash_ssh_key`. To restrict it further,
 prefix its line in each host's `authorized_keys` with a
 `command="..."` forced command.
 
@@ -230,11 +238,13 @@ The Topology tab renders the graph produced by `netmap scan --output`.
 
 netmap is a **separate repo** and is not built by `docker compose`, because a
 Rust release build on an ARM SBC takes many minutes. Build it once on a fast
-machine and ship the image:
+machine with the same architecture as the host. For a local installation,
+clone netmap next to Labdash and start the optional profile.
 
 ```bash
-make netmap-image                    # build locally (NETMAP_REPO=../../netmap)
-make netmap-ship DEPLOY_HOST=...     # docker save | ssh docker load
+git clone https://github.com/aurelioochoa/netmap.git ../netmap
+make netmap-image
+make up-netmap
 ```
 
 The sidecar runs [`docker/netmap-loop.sh`](docker/netmap-loop.sh), which
@@ -245,9 +255,9 @@ touches a trigger file that the loop notices within a second.
 Tune `NETMAP_TARGET`, `NETMAP_INTERVAL` and `NETMAP_ARGS` in `config/.env`.
 `NETMAP_ARGS="--skip nmap"` gives a much faster, quieter sweep.
 
-If you'd rather not run the sidecar, drop the `netmap` service from
-`docker-compose.yml` and have a systemd timer on the host write `graph.json`
-into the same directory — the backend only reads the file.
+To use a different checkout, pass `NETMAP_REPO=/path/to/netmap` to
+`make netmap-image`. For a remote host, use `make netmap-ship DEPLOY_HOST=...`.
+The default `make up` leaves the sidecar off.
 
 ## Deploying
 
@@ -260,6 +270,24 @@ make deploy-all   DEPLOY_HOST=10.20.0.10   # also ships the netmap image
 rebuilds with `docker compose` on the remote host. To avoid passing
 `DEPLOY_HOST` every time, put `DEPLOY_HOST ?= ...` (and any other `DEPLOY_*`
 default) in `config/deploy.mk`, which git ignores.
+
+### Upgrading an existing installation
+
+The default deploy directory is `/root/labdash`. To upgrade in place, set
+`DEPLOY_PATH` to your existing directory. Back up the remote configuration
+and make sure your local `config/config.yaml` and `config/.env` are current.
+`make deploy` uses `rsync --delete`, so missing local files can cause their
+remote counterparts to be deleted.
+
+The main image is `labdash:latest` and the container names are
+`labdash` and `labdash-netmap`. Update scripts that refer to containers by
+name. The Compose services remain `dashboard` and `netmap`, and the
+`DASHBOARD_PORT` and `DASHBOARD_DNS` variables still work.
+
+If you specified a per-device `key_path` for the key mounted by Compose,
+use `/run/secrets/labdash_ssh_key` or remove the override to use the default.
+To adopt the new browser title, set `title: Labdash` in `config/config.yaml`.
+Existing custom titles are preserved.
 
 ## API
 
@@ -283,23 +311,21 @@ default) in `config/deploy.mk`, which git ignores.
 
 ## Security
 
-Built for a **trusted LAN** and unauthenticated by design. Put
-authentication in front of it (the Nginx Proxy Manager already in this
-homelab will do) before exposing it anywhere else. The container holds an
-SSH key with access to your hosts and the router password, so treat access
-to the dashboard as equivalent to access to those hosts.
+Labdash is designed for a **trusted LAN** and has no built-in login.
+Require authentication at a reverse proxy before exposing it elsewhere.
+The container can access the SSH key and router password, so treat access
+to Labdash as equivalent to access to the hosts it monitors.
 
 `PUT /api/config` writes to `config.yaml`, so anyone who can reach the
 dashboard can edit it. Mount it read-only if you'd rather it were static.
 
 ## Tech stack
 
-TypeScript throughout, pnpm workspace. Backend: Fastify, ssh2, undici, zod,
-js-yaml. Frontend: Vite, vanilla TypeScript, CodeMirror 6 (lazily loaded),
-self-hosted Inter + JetBrains Mono; the preset icons and the banner are
-generated art (Recraft V4.1 via Higgsfield), post-processed to a common
-palette and grid. Tests: vitest — parsers are fixture-driven
-against captures from real hosts (Armbian aarch64, Arch x86_64, BusyBox).
+Labdash uses TypeScript and a pnpm workspace. The backend uses Fastify,
+ssh2, undici, Zod and js-yaml. The frontend uses Vite, vanilla TypeScript,
+CodeMirror 6 and locally hosted Inter and JetBrains Mono fonts. The preset
+icons were generated with Recraft V4.1 via Higgsfield. Vitest runs parser
+tests against fixtures from Armbian, Arch Linux and BusyBox.
 
 ## License
 

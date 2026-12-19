@@ -1,14 +1,14 @@
 # ─────────────────────────────────────────────────────────────
-# Homelab Dashboard — example configuration
+# Labdash — example configuration
 #
 # Copy this file to `config/config.yaml` and edit to match your
-# own setup. Only `title` and a non-empty `devices` list are
-# required; everything else is optional.
+# own setup. The title defaults to Labdash. Add an entry to
+# `devices` for each host you want to monitor.
 #
 #     cp config/example-config.yaml config/config.yaml
 # ─────────────────────────────────────────────────────────────
 
-title: Homelab Dashboard
+title: Labdash
 
 # Sidebar network summary. Omit this block to hide the card.
 #
@@ -76,7 +76,7 @@ network:
 #                   host: 10.0.0.5     #   defaults to `ip`
 #                   port: 22
 #                   user: root
-#                   key_path: /run/secrets/homelab_ssh_key
+#                   key_path: /run/secrets/labdash_ssh_key
 #                   interval: 10       #   seconds between polls
 #
 #                 metrics:

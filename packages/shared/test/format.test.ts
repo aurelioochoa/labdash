@@ -39,7 +39,7 @@ describe("shortPortService / shortServiceName", () => {
     ["dnsmasq (DNS/DHCP)", "dnsmasq"],
     ["Grafana API", "API"],
     ["sshd", "sshd"],
-    ["Homelab Dashboard", "Homelab"],
+    ["Labdash server", "Labdash"],
   ])("shortPortService(%s) → %s", (input, expected) => {
     expect(shortPortService(input)).toBe(expected);
   });

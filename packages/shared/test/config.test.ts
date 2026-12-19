@@ -25,11 +25,16 @@ describe("ConfigSchema", () => {
   it("accepts the shipped example config", () => {
     const parsed = ConfigSchema.safeParse(loadYaml("config/example-config.yaml"));
     if (!parsed.success) throw new Error(JSON.stringify(parsed.error.issues, null, 2));
+    expect(parsed.data.title).toBe("Labdash");
+  });
+
+  it("preserves a custom dashboard title", () => {
+    expect(ConfigSchema.parse({ title: "My LAN" }).title).toBe("My LAN");
   });
 
   it("defaults title and devices when absent", () => {
     const parsed = ConfigSchema.parse({});
-    expect(parsed.title).toBe("Homelab Dashboard");
+    expect(parsed.title).toBe("Labdash");
     expect(parsed.devices).toEqual([]);
   });
 

@@ -6,7 +6,7 @@ import {
   ConfigSchema, HostGraphSchema,
   type Config, type DeviceMetrics, type HealthResult,
   type MetricSample, type PresetIcon, type TopologySnapshot,
-} from "@homelab/shared";
+} from "@labdash/shared";
 
 async function getJson<T>(url: string): Promise<T> {
   const res = await fetch(url, { headers: { Accept: "application/json" } });

@@ -113,7 +113,7 @@ export const NetworkSchema = z.object({
 export type Network = z.infer<typeof NetworkSchema>;
 
 export const ConfigSchema = z.object({
-  title: z.string().default("Homelab Dashboard"),
+  title: z.string().default("Labdash"),
   network: NetworkSchema.optional(),
   devices: z.array(DeviceSchema).default([]),
 });

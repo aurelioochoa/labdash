@@ -9,7 +9,7 @@
 
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
-import { PRESET_ICONS, presetIconPath } from "@homelab/shared";
+import { PRESET_ICONS, presetIconPath } from "@labdash/shared";
 import {
   deleteUserIcon,
   IconError,
