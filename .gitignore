@@ -1,6 +1,10 @@
 config/.env
+config/.env.*
+!config/.env.example
 config/config.yaml
+config/config.yaml.*
 config/deploy.mk
+config/deploy.mk.*
 # Node / pnpm
 node_modules/
 dist/
@@ -70,6 +74,8 @@ opencode.jsonc
 .remember/
 .swarm/
 .specify/
+.unlazy/
+.unlazy-hook-state.json
 .playwright-mcp/
 .mcp.json
 skills-lock.json
@@ -79,6 +85,7 @@ skills-lock.json
 .github/chatmodes/
 .github/agents/
 CLAUDE.md
+claude.md
 CLAUDE.local.md
 Claude-Plan.md
 AGENTS.md
@@ -89,4 +96,6 @@ QWEN.md
 **/docs/superpowers/
 codex-session-*.md
 claude-session-*.md
+*-continue-from-codex-session-*.txt
+/20??-??-??-??????-*.txt
 # <<< Archivos de IA <<<
